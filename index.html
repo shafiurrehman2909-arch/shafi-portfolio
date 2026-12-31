@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,240 +6,513 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Shafi ur Rahman — AI and digital solutions for businesses.">
   <title>Shafi ur Rahman | AI & Digital Solutions</title>
+
   <style>
     :root {
       --bg: #08111f;
       --surface: #101d30;
-      --surface-2: #14243a;
+      --surface2: #14243a;
       --text: #edf4ff;
       --muted: #a9b8cc;
       --accent: #62e6c5;
-      --accent-2: #7aa7ff;
-      --line: rgba(211, 228, 255, .13);
+      --line: rgba(211,228,255,.13);
       --radius: 22px;
       --max: 1120px;
     }
+
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: Inter, system-ui, Arial, sans-serif;
       background: radial-gradient(circle at 80% 0%, #172c4b 0, transparent 32%), var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
+
     a { color: inherit; text-decoration: none; }
-    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: auto;
+    }
+
     header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(8, 17, 31, .82);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8,17,31,.92);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
-    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.1rem; }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -.04em;
+    }
+
     .brand span { color: var(--accent); }
-    nav { display: flex; gap: 26px; align-items: center; }
-    nav a { color: var(--muted); font-size: .94rem; }
-    nav a:hover, nav a:focus-visible { color: var(--accent); }
-    .menu-button { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; padding: 9px 12px; font: inherit; }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+    }
+
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--accent); }
+
+    .menu-button {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+
     .hero { padding: 100px 0 86px; }
-    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
-    h1 { max-width: 850px; margin: 18px 0; font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 1.04; letter-spacing: -.065em; }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 18px 0;
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      line-height: 1.04;
+      letter-spacing: -.065em;
+    }
+
     h1 span { color: var(--accent); }
-    .lead { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
-    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 999px; font-weight: 750; border: 1px solid transparent; transition: transform .2s, background .2s; }
+
+    .lead {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 750;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .2s;
+      font: inherit;
+    }
+
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--accent); color: #062019; }
-    .btn-secondary { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #062019;
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+    }
+
     section { padding: 76px 0; }
-    .section-heading { max-width: 680px; margin-bottom: 32px; }
-    h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.12; letter-spacing: -.045em; margin: 10px 0 14px; }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 10px 0 14px;
+    }
+
     .section-heading p, .muted { color: var(--muted); }
-    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: stretch; }
-    .panel, .service-card, .contact-card { background: linear-gradient(145deg, rgba(20,36,58,.96), rgba(13,26,44,.96)); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+    }
+
+    .panel, .service-card, .contact-card {
+      background: linear-gradient(145deg, rgba(20,36,58,.96), rgba(13,26,44,.96));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
     .panel p { color: var(--muted); }
-    .highlight { color: var(--accent); font-weight: 700; }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
     .values { display: grid; gap: 14px; }
-    .value { padding: 17px 18px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
-    .value strong { display: block; margin-bottom: 3px; }
+
+    .value {
+      padding: 17px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--line);
+    }
+
+    .value strong { display: block; }
     .value span { color: var(--muted); font-size: .93rem; }
-    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .service-card .number { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .1em; }
-    .service-card h3 { margin: 12px 0 8px; font-size: 1.25rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .service-card .number {
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .service-card h3 { margin: 12px 0 8px; }
     .service-card p { color: var(--muted); margin: 0; }
-    .contact-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; }
-    .contact-list { display: grid; gap: 12px; margin-top: 22px; }
-    .contact-item { padding: 13px 15px; background: rgba(255,255,255,.035); border: 1px solid var(--line); border-radius: 13px; color: var(--muted); overflow-wrap: anywhere; }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 24px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .contact-item {
+      padding: 13px 15px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
     form { display: grid; gap: 13px; }
-    label { font-size: .9rem; font-weight: 650; }
-    input, textarea { width: 100%; margin-top: 6px; padding: 13px 14px; color: var(--text); background: #091626; border: 1px solid var(--line); border-radius: 12px; font: inherit; outline: none; }
+
+    label {
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px 14px;
+      color: var(--text);
+      background: #091626;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+      outline: none;
+    }
+
     input:focus, textarea:focus { border-color: var(--accent); }
+
     textarea { min-height: 130px; resize: vertical; }
-    .form-note { color: var(--muted); font-size: .82rem; margin: 0; }
-    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+    .form-note {
+      color: var(--muted);
+      font-size: .82rem;
+      margin: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 760px) {
       .hero { padding: 76px 0 58px; }
       section { padding: 58px 0; }
-      .about-grid, .contact-wrap { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: 1fr; }
+      .about-grid, .contact-wrap, .services-grid {
+        grid-template-columns: 1fr;
+      }
+
       .menu-button { display: inline-flex; }
-      nav { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 22px 22px; background: #0b1728; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 14px; }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 71px;
+        left: 0;
+        right: 0;
+        padding: 18px 22px;
+        background: #0b1728;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
       nav.open { display: flex; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#home">SHAFI<span>.</span></a>
-      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="mainNav">Menu</button>
-      <nav id="mainNav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-      </nav>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">SHAFI<span>.</span></a>
+    <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="mainNav">Menu</button>
+
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">AI • Technology • Digital Creativity</div>
+      <h1>Helping businesses move forward with <span>smart digital solutions.</span></h1>
+      <p class="lead">
+        I'm Shafi ur Rahman. I work on practical AI and digital experiences
+        that help businesses communicate better, work smarter, and build
+        a stronger online presence.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#contact">Discuss a project</a>
+        <a class="btn btn-secondary" href="#services">Explore services</a>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="eyebrow">AI • Technology • Digital Creativity</div>
-        <h1>Helping businesses move forward with <span>smart digital solutions.</span></h1>
-        <p class="lead">I'm Shafi ur Rahman. I work on practical AI and digital experiences that help businesses communicate better, work smarter, and build a stronger online presence.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#contact">Discuss a project</a>
-          <a class="btn btn-secondary" href="#services">Explore services</a>
-        </div>
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">About</div>
+        <h2>Technology should solve real problems.</h2>
+        <p>My focus is on useful, clear, and approachable digital solutions—not technology for its own sake.</p>
       </div>
-    </section>
 
-    <section id="about">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">About</div>
-          <h2>Technology should solve real problems.</h2>
-          <p>My focus is on useful, clear, and approachable digital solutions—not technology for its own sake.</p>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>Hello, I'm Shafi ur Rahman.</h3>
+          <p>
+            I’m building my skills in AI-powered tools, business websites,
+            automation, and creative digital content. I enjoy understanding
+            a business challenge and shaping a solution that is simple for
+            people to use.
+          </p>
+          <p class="highlight">My approach: understand the need, build carefully, and keep improving.</p>
         </div>
-        <div class="about-grid">
-          <div class="panel">
-            <h3>Hello, I'm Shafi ur Rahman.</h3>
-            <p>I’m building my skills in AI-powered tools, business websites, automation, and creative digital content. I enjoy understanding a business challenge and shaping a solution that is simple for people to use.</p>
-            <p class="highlight">My approach: understand the need, build carefully, and keep improving.</p>
+
+        <div class="panel values">
+          <div class="value">
+            <strong>Business-focused</strong>
+            <span>Solutions designed around practical business needs.</span>
           </div>
-          <div class="panel values">
-            <div class="value"><strong>Business-focused</strong><span>Solutions designed around practical business needs.</span></div>
-            <div class="value"><strong>Simple experience</strong><span>Clean layouts and easy-to-use customer journeys.</span></div>
-            <div class="value"><strong>Continuous learning</strong><span>Exploring modern tools and improving with every project.</span></div>
+          <div class="value">
+            <strong>Simple experience</strong>
+            <span>Clean layouts and easy-to-use customer journeys.</span>
+          </div>
+          <div class="value">
+            <strong>Continuous learning</strong>
+            <span>Exploring modern tools and improving with every project.</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="services">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Services</div>
-          <h2>Digital services built around your goals.</h2>
-          <p>Here are the areas I can help with. Final scope and delivery are agreed before work begins.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="number">01 / AI</div>
-            <h3>AI Chatbots & Assistants</h3>
-            <p>Business-focused chatbot concepts to answer common questions, guide customers, and support sales or service workflows.</p>
-          </article>
-          <article class="service-card">
-            <div class="number">02 / WEB</div>
-            <h3>Business Websites</h3>
-            <p>Responsive single-page websites and landing pages that present your business clearly on mobile and desktop.</p>
-          </article>
-          <article class="service-card">
-            <div class="number">03 / AUTOMATION</div>
-            <h3>Digital Workflow Solutions</h3>
-            <p>Explore ways to reduce repetitive tasks and make everyday business processes more organised.</p>
-          </article>
-          <article class="service-card">
-            <div class="number">04 / CREATIVE</div>
-            <h3>AI Video & Creative Content</h3>
-            <p>Promotional video concepts, creative prompts, and digital content ideas for brands and products.</p>
-          </article>
-        </div>
+  <section id="services">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Services</div>
+        <h2>Digital services built around your goals.</h2>
+        <p>Here are the areas I can help with. Final scope and delivery are agreed before work begins.</p>
       </div>
-    </section>
 
-    <section id="contact">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Contact</div>
-          <h2>Have a project in mind?</h2>
-          <p>Share a little about what you need. Replace the sample contact details below with your real details before publishing.</p>
-        </div>
-        <div class="contact-wrap">
-          <div class="contact-card">
-            <h3>Let's connect.</h3>
-            <p class="muted">For project enquiries, collaborations, or questions, reach out using your preferred contact channel.</p>
-            <div class="contact-list">
-              <div class="contact-item">Email: your-email@example.com</div>
-              <div class="contact-item">Phone / WhatsApp: +91 XXXXX XXXXX</div>
-              <div class="contact-item">Location: Bhopal, Madhya Pradesh, India</div>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="number">01 / AI</div>
+          <h3>AI Chatbots & Assistants</h3>
+          <p>Business-focused chatbot concepts to answer common questions, guide customers, and support sales or service workflows.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="number">02 / WEB</div>
+          <h3>Business Websites</h3>
+          <p>Responsive single-page websites and landing pages that present your business clearly on mobile and desktop.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="number">03 / AUTOMATION</div>
+          <h3>Digital Workflow Solutions</h3>
+          <p>Explore ways to reduce repetitive tasks and make everyday business processes more organised.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="number">04 / CREATIVE</div>
+          <h3>AI Video & Creative Content</h3>
+          <p>Promotional video concepts, creative prompts, and digital content ideas for brands and products.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Contact</div>
+        <h2>Have a project in mind?</h2>
+        <p>Share a little about what you need and I will be happy to hear from you.</p>
+      </div>
+
+      <div class="contact-wrap">
+
+        <div class="contact-card">
+          <h3>Let's connect.</h3>
+          <p class="muted">For project enquiries, collaborations, or questions, reach out using your preferred contact channel.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              Email: <a href="mailto:shafiurrehman2909@gmail.com">shafiurrehman2909@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              Phone / WhatsApp: Number to be added
+            </div>
+            <div class="contact-item">
+              Location: Bhopal, Madhya Pradesh, India
             </div>
           </div>
-          <div class="contact-card">
-            <form id="contactForm">
-              <label>Your name
-                <input name="name" type="text" placeholder="Enter your name" required>
-              </label>
-              <label>Email address
-                <input name="email" type="email" placeholder="you@example.com" required>
-              </label>
-              <label>How can I help?
-                <textarea name="message" placeholder="Tell me briefly about your project..." required></textarea>
-              </label>
-              <button class="btn btn-primary" type="submit">Prepare email</button>
-              <p class="form-note">This demo opens your email app; it does not store or send form data on a server. Set your real email address in the script before publishing.</p>
-            </form>
-          </div>
         </div>
+
+        <div class="contact-card">
+          <form id="contactForm">
+            <label>Your name
+              <input name="name" type="text" placeholder="Enter your name" required>
+            </label>
+
+            <label>Email address
+              <input name="email" type="email" placeholder="you@example.com" required>
+            </label>
+
+            <label>How can I help?
+              <textarea name="message" placeholder="Tell me briefly about your project..." required></textarea>
+            </label>
+
+            <button class="btn btn-primary" type="submit">Prepare email</button>
+
+            <p class="form-note">
+              This form opens your email app with your enquiry prepared.
+              It does not store or send data on a server.
+            </p>
+          </form>
+        </div>
+
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> Shafi ur Rahman. All rights reserved.</span>
-      <span>Built with purpose.</span>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    const menuButton = document.getElementById('menuButton');
-    const mainNav = document.getElementById('mainNav');
-    menuButton.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-    });
-    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> Shafi ur Rahman. All rights reserved.</span>
+    <span>Built with purpose.</span>
+  </div>
+</footer>
+
+<script>
+  const menuButton = document.getElementById('menuButton');
+  const mainNav = document.getElementById('mainNav');
+
+  menuButton.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
       mainNav.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    document.getElementById('contactForm').addEventListener('submit', event => {
-      event.preventDefault();
-      const form = new FormData(event.currentTarget);
-      const name = form.get('name');
-      const email = form.get('email');
-      const message = form.get('message');
-      const recipient = 'your-email@example.com'; // Replace with your real email address.
-      const subject = encodeURIComponent('Project enquiry from ' + name);
-      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
-      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
     });
-  </script>
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('contactForm').addEventListener('submit', event => {
+    event.preventDefault();
+
+    const form = new FormData(event.currentTarget);
+    const name = form.get('name');
+    const email = form.get('email');
+    const message = form.get('message');
+
+    const recipient = 'shafiurrehman2909@gmail.com';
+    const subject = encodeURIComponent('Project enquiry from ' + name);
+
+    const body = encodeURIComponent(
+      'Name: ' + name +
+      '\nEmail: ' + email +
+      '\n\nMessage:\n' + message
+    );
+
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+  });
+</script>
+
 </body>
 </html>
